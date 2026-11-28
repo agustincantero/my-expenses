@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MyExpenses" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Same splash on every version from 8 on, with the app icon over the light or dark theme background. -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenBackground">?android:attr/colorBackground</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyExpenses</item>
+    </style>
+</resources>

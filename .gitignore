@@ -1,0 +1,29 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Signing keys
+*.keystore
+*.jks
+/.kotlin
+
+# The IDE keeps its project files and caches to itself
+/.idea/
+
+# APKs exported from Android Studio
+/app/release/
+
+# Packages installed for the script tests
+node_modules/

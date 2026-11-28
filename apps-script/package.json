@@ -1,0 +1,8 @@
+{
+  "name": "my-expenses-apps-script",
+  "private": true,
+  "description": "Tests for the My Expenses script against a simulated spreadsheet",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

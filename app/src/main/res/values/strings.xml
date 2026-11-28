@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">My Expenses</string>
+    <string name="tab_month">Month</string>
+    <string name="tab_summary">Summary</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="action_retry">Retry</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+
+    <string name="loading">Loading…</string>
+    <string name="stale_offline">Offline. The data may be out of date.</string>
+    <string name="stale_other">Couldn\'t refresh. The data may be out of date.</string>
+    <string name="offline_title">Offline</string>
+    <string name="offline_message">Check your internet connection.</string>
+    <string name="missing_credentials_title">The connection isn\'t set up</string>
+
+    <string name="month_previous">Previous month</string>
+    <string name="month_next">Next month</string>
+    <string name="month_total">Month total</string>
+    <string name="month_empty">No movements this month.</string>
+    <string name="month_error_title">Couldn\'t load the movements</string>
+
+    <string name="movement_new_title">New movement</string>
+    <string name="movement_edit_title">Edit movement</string>
+    <string name="movement_date">Date</string>
+    <string name="movement_change_date">Change date</string>
+    <string name="movement_type_expense">Expense</string>
+    <string name="movement_type_adjustment">Adjustment</string>
+    <string name="movement_category">Category</string>
+    <string name="movement_categories_error">Couldn\'t load the categories.</string>
+    <string name="movement_amount">Amount</string>
+    <string name="movement_amount_placeholder">0.00</string>
+    <string name="movement_amount_invalid">Enter an amount between %1$s and %2$s, with up to two decimals.</string>
+    <string name="movement_save">Save</string>
+    <string name="movement_saving">Saving…</string>
+    <string name="movement_offline">Offline. You can\'t save until the connection is back.</string>
+    <string name="movement_delete">Delete movement</string>
+    <string name="movement_deleting">Deleting…</string>
+    <string name="movement_delete_title_expense">Delete this expense?</string>
+    <string name="movement_delete_title_adjustment">Delete this adjustment?</string>
+    <string name="movement_delete_message">%1$s in %2$s, %3$s</string>
+    <string name="movement_delete_confirm">Delete</string>
+
+    <string name="summary_total">Year total</string>
+    <string name="summary_empty">No months with movements this year.</string>
+    <string name="summary_error_title">Couldn\'t load the summary</string>
+    <string name="summary_year_description">Year: %1$d</string>
+
+    <string name="settings_url_label">Script URL</string>
+    <string name="settings_url_placeholder" translatable="false">https://script.google.com/...</string>
+    <string name="settings_key_label">Key</string>
+    <string name="settings_key_placeholder">Paste your key</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_testing">Testing connection…</string>
+    <string name="settings_section_connection">Connection</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_status_not_configured">Not connected</string>
+    <string name="settings_status_not_configured_hint">Set the script URL and key.</string>
+    <string name="settings_status_saved">Connection saved</string>
+    <string name="settings_status_connected">Connected</string>
+    <string name="settings_status_failed">Couldn\'t connect</string>
+    <string name="settings_setup_connection">Set up connection</string>
+    <string name="settings_edit_connection">Change URL and key</string>
+    <string name="settings_test_connection">Test connection</string>
+    <string name="settings_dialog_title">Spreadsheet connection</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_licenses">Open source licenses</string>
+    <string name="settings_licenses_summary">This app uses AndroidX, Jetpack Compose, OkHttp and kotlinx.serialization under the Apache 2.0 license, and the Inter font under the SIL Open Font License:</string>
+
+    <string name="error_network">Couldn\'t connect. Check your internet connection.</string>
+    <string name="error_missing_credentials">Set the URL and the key in Settings.</string>
+    <string name="error_invalid_url">The URL isn\'t valid. Check it in Settings.</string>
+    <string name="error_invalid_response">The response isn\'t from the script. Check the URL in Settings.</string>
+    <string name="error_unauthorized">The key is incorrect.</string>
+    <string name="error_busy">The spreadsheet is busy. Try again in a few seconds.</string>
+    <string name="error_unknown_category">The category no longer exists in the spreadsheet.</string>
+    <string name="error_server">The script returned an error.</string>
+    <string name="error_unexpected">Something went wrong.</string>
+</resources>

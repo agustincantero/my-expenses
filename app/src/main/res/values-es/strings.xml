@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Mis Gastos</string>
+    <string name="tab_month">Mes</string>
+    <string name="tab_summary">Resumen</string>
+    <string name="tab_settings">Ajustes</string>
+
+    <string name="action_retry">Reintentar</string>
+    <string name="action_open_settings">Ir a Ajustes</string>
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_ok">Aceptar</string>
+
+    <string name="loading">Cargando…</string>
+    <string name="stale_offline">Sin conexión. Los datos pueden no estar actualizados.</string>
+    <string name="stale_other">No se pudo actualizar. Los datos pueden no estar actualizados.</string>
+    <string name="offline_title">Sin conexión</string>
+    <string name="offline_message">Revisá la conexión a internet.</string>
+    <string name="missing_credentials_title">Falta configurar la conexión</string>
+
+    <string name="month_previous">Mes anterior</string>
+    <string name="month_next">Mes siguiente</string>
+    <string name="month_total">Total del mes</string>
+    <string name="month_empty">No hay movimientos en este mes.</string>
+    <string name="month_error_title">No se pudieron cargar los movimientos</string>
+
+    <string name="movement_new_title">Nuevo movimiento</string>
+    <string name="movement_edit_title">Editar movimiento</string>
+    <string name="movement_date">Fecha</string>
+    <string name="movement_change_date">Cambiar la fecha</string>
+    <string name="movement_type_expense">Gasto</string>
+    <string name="movement_type_adjustment">Reajuste</string>
+    <string name="movement_category">Categoría</string>
+    <string name="movement_categories_error">No se pudieron cargar las categorías.</string>
+    <string name="movement_amount">Monto</string>
+    <string name="movement_amount_placeholder">0,00</string>
+    <string name="movement_amount_invalid">Ingresá un monto entre %1$s y %2$s, con hasta dos decimales.</string>
+    <string name="movement_save">Guardar</string>
+    <string name="movement_saving">Guardando…</string>
+    <string name="movement_offline">Sin conexión. No se puede guardar hasta que vuelva.</string>
+    <string name="movement_delete">Borrar movimiento</string>
+    <string name="movement_deleting">Borrando…</string>
+    <string name="movement_delete_title_expense">¿Borrar este gasto?</string>
+    <string name="movement_delete_title_adjustment">¿Borrar este reajuste?</string>
+    <string name="movement_delete_message">%1$s en %2$s, %3$s</string>
+    <string name="movement_delete_confirm">Borrar</string>
+
+    <string name="summary_total">Total del año</string>
+    <string name="summary_empty">No hay meses con movimientos en este año.</string>
+    <string name="summary_error_title">No se pudo cargar el resumen</string>
+    <string name="summary_year_description">Año: %1$d</string>
+
+    <string name="settings_url_label">URL del script</string>
+    <string name="settings_key_label">Clave</string>
+    <string name="settings_key_placeholder">Pegá tu clave</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_testing">Probando conexión…</string>
+    <string name="settings_section_connection">Conexión</string>
+    <string name="settings_section_about">Acerca de</string>
+    <string name="settings_status_not_configured">Sin conectar</string>
+    <string name="settings_status_not_configured_hint">Cargá la URL y la clave del script.</string>
+    <string name="settings_status_saved">Conexión guardada</string>
+    <string name="settings_status_connected">Conectada</string>
+    <string name="settings_status_failed">No se pudo conectar</string>
+    <string name="settings_setup_connection">Configurar conexión</string>
+    <string name="settings_edit_connection">Cambiar URL y clave</string>
+    <string name="settings_test_connection">Probar conexión</string>
+    <string name="settings_dialog_title">Conexión con la planilla</string>
+    <string name="settings_version">Versión</string>
+    <string name="settings_licenses">Licencias de código abierto</string>
+    <string name="settings_licenses_summary">Esta app usa AndroidX, Jetpack Compose, OkHttp y kotlinx.serialization con licencia Apache 2.0, y la fuente Inter con licencia SIL Open Font License:</string>
+
+    <string name="error_network">No se pudo conectar. Revisá la conexión a internet.</string>
+    <string name="error_missing_credentials">Falta configurar la URL y la clave en Ajustes.</string>
+    <string name="error_invalid_url">La URL no es válida. Revisala en Ajustes.</string>
+    <string name="error_invalid_response">La respuesta no es del script. Revisá la URL en Ajustes.</string>
+    <string name="error_unauthorized">La clave no es correcta.</string>
+    <string name="error_busy">La planilla está ocupada. Probá de nuevo en unos segundos.</string>
+    <string name="error_unknown_category">La categoría ya no existe en la planilla.</string>
+    <string name="error_server">El script devolvió un error.</string>
+    <string name="error_unexpected">Ocurrió un error inesperado.</string>
+</resources>

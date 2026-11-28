@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules for Android 12 or later. Credentials are excluded because the Keystore key does not travel with the backup and they could not be decrypted. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore/credentials.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore/credentials.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
