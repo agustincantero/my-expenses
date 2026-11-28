@@ -2,7 +2,6 @@ package com.agustincantero.myexpenses.ui.summary
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,9 +11,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -139,16 +140,23 @@ private fun YearSelector(year: Int, years: List<Int>, onSelect: (Int) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val description = stringResource(R.string.summary_year_description, year)
     // The bar uses a compact button instead of the floating label field, which at 64dp tall does not fit centered.
-    Box(Modifier.padding(end = 12.dp)) {
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        modifier = Modifier.padding(end = 12.dp),
+    ) {
+        // The anchor opens and closes the menu, so the button's own click does nothing.
         OutlinedButton(
-            onClick = { expanded = true },
+            onClick = {},
             contentPadding = PaddingValues(start = 16.dp, end = 8.dp),
-            modifier = Modifier.semantics { contentDescription = description },
+            modifier = Modifier
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .semantics { contentDescription = description },
         ) {
             Text(year.toString(), style = MaterialTheme.typography.titleMedium)
             ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             years.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option.toString()) },
@@ -156,6 +164,8 @@ private fun YearSelector(year: Int, years: List<Int>, onSelect: (Int) -> Unit) {
                         onSelect(option)
                         expanded = false
                     },
+                    // Same start padding as the button, so the years line up with the selected one.
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                 )
             }
         }
