@@ -24,6 +24,7 @@
     <string name="month_error_title">No se pudieron cargar los movimientos</string>
 
     <string name="movement_new_title">Nuevo movimiento</string>
+    <string name="shortcut_new_movement">Nuevo gasto</string>
     <string name="movement_edit_title">Editar movimiento</string>
     <string name="movement_date">Fecha</string>
     <string name="movement_change_date">Cambiar la fecha</string>

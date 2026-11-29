@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive like the app icon, so the launcher gives the shortcut the same shape and size as the other icons. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_shortcut_new_movement_foreground" />
+    <monochrome android:drawable="@drawable/ic_shortcut_new_movement_foreground" />
+</adaptive-icon>

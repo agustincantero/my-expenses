@@ -46,8 +46,9 @@ data object HomeKey : NavKey
 data class MovementKey(val movement: Movement? = null) : NavKey
 
 @Composable
-fun MyExpensesApp() {
-    val backStack = rememberNavBackStack(HomeKey)
+fun MyExpensesApp(startOnNewMovement: Boolean = false) {
+    // Opened from the shortcut, New movement is already on top at the start, so Month does not flash first.
+    val backStack = rememberNavBackStack(*if (startOnNewMovement) arrayOf(HomeKey, MovementKey()) else arrayOf(HomeKey))
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },

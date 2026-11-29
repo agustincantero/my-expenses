@@ -24,6 +24,8 @@
     <string name="month_error_title">Couldn\'t load the movements</string>
 
     <string name="movement_new_title">New movement</string>
+    <!-- The launcher cuts labels longer than about 10 characters under the icon. -->
+    <string name="shortcut_new_movement">New expense</string>
     <string name="movement_edit_title">Edit movement</string>
     <string name="movement_date">Date</string>
     <string name="movement_change_date">Change date</string>

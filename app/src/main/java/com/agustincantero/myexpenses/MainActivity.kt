@@ -1,5 +1,6 @@
 package com.agustincantero.myexpenses
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,10 +19,20 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
         }
+        // The New movement shortcut always starts the app from scratch; when Android recreates the activity the intent is the same, but the screen was already opened and maybe closed.
+        val startOnNewMovement = savedInstanceState == null && intent.isNewMovement()
         setContent {
             MyExpensesTheme {
-                MyExpensesApp()
+                MyExpensesApp(startOnNewMovement = startOnNewMovement)
             }
         }
+    }
+
+    // Reopening the app from recents repeats the shortcut intent, and that should not open a new movement again.
+    private fun Intent.isNewMovement() = action == ACTION_NEW_MOVEMENT && flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
+
+    companion object {
+        // Same action as the shortcut in res/xml/shortcuts.xml.
+        const val ACTION_NEW_MOVEMENT = "com.agustincantero.myexpenses.action.NEW_MOVEMENT"
     }
 }

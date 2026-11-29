@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown when long pressing the app icon; from there it can be dragged to the home screen as its own icon. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_new_movement"
+        android:shortcutId="new_movement"
+        android:shortcutLongLabel="@string/movement_new_title"
+        android:shortcutShortLabel="@string/shortcut_new_movement">
+        <intent
+            android:action="com.agustincantero.myexpenses.action.NEW_MOVEMENT"
+            android:targetClass="com.agustincantero.myexpenses.MainActivity"
+            android:targetPackage="com.agustincantero.myexpenses" />
+    </shortcut>
+</shortcuts>
