@@ -17,8 +17,8 @@ android {
         applicationId = "com.agustincantero.myexpenses"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // Generates the locale list from the values-xx folders, so the app language can be picked on Android 13 or later.
