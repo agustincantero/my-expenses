@@ -2,6 +2,7 @@ package com.agustincantero.myexpenses.ui.movement
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +53,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.WindowInsetsRulers
 import androidx.compose.foundation.layout.fitInside
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -133,12 +136,15 @@ private fun MovementContent(
     val amountCents = Format.parseAmountToCents(amountText, locale)
     val amountInvalid = amountText.isNotBlank() && amountCents == null
     val canSave = amountCents != null && state.category != null && state.isOnline && !state.isBusy
+    val focusManager = LocalFocusManager.current
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .fitInside(WindowInsetsRulers.SafeDrawing.current),
+            .fitInside(WindowInsetsRulers.SafeDrawing.current)
+            // Tapping empty space releases the amount field and hides the keyboard; taps on buttons and fields still go to them.
+            .pointerInput(Unit) { detectTapGestures { focusManager.clearFocus() } },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

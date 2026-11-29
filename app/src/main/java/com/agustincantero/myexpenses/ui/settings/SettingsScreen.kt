@@ -2,6 +2,7 @@ package com.agustincantero.myexpenses.ui.settings
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -249,11 +252,16 @@ private fun ConnectionDialog(
         snapshotFlow { keyState.text.toString() }.drop(1).collect { onKeyChange(it) }
     }
 
+    val focusManager = LocalFocusManager.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_dialog_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                // Tapping empty space inside the dialog releases the field and hides the keyboard; tapping outside still closes it.
+                modifier = Modifier.pointerInput(Unit) { detectTapGestures { focusManager.clearFocus() } },
+            ) {
                 OutlinedTextField(
                     value = editor.url,
                     onValueChange = onUrlChange,
