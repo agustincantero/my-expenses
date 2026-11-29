@@ -1,11 +1,18 @@
 package com.agustincantero.myexpenses.ui
 
 import android.content.res.Configuration
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,9 +26,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -29,7 +38,9 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigationevent.NavigationEvent
 import com.agustincantero.myexpenses.data.Movement
 import com.agustincantero.myexpenses.ui.month.MonthScreen
 import com.agustincantero.myexpenses.ui.movement.MovementScreen
@@ -56,6 +67,14 @@ fun MyExpensesApp(startOnNewMovement: Boolean = false) {
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
         ),
+        predictivePopTransitionSpec = { swipeEdge ->
+            // Material: the screen shrinks a little and moves away from the edge the gesture comes from.
+            val direction = if (swipeEdge == NavigationEvent.EDGE_RIGHT) -1 else 1
+            ContentTransform(
+                targetContentEnter = EnterTransition.None,
+                initialContentExit = scaleOut(targetScale = 0.9f) + slideOutHorizontally { width -> direction * width / 20 },
+            )
+        },
         entryProvider = entryProvider {
             entry<HomeKey> {
                 val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -71,11 +90,25 @@ fun MyExpensesApp(startOnNewMovement: Boolean = false) {
                 )
             }
             entry<MovementKey> { key ->
-                // Removes this screen and not "the last one", so Save and Back together do not also close the tabs.
-                MovementScreen(movement = key.movement, onClose = { backStack.remove(key) })
+                Box(Modifier.predictiveBackCorners()) {
+                    // Removes this screen and not "the last one", so Save and Back together do not also close the tabs.
+                    MovementScreen(movement = key.movement, onClose = { backStack.remove(key) })
+                }
             }
         },
     )
+}
+
+// Rounds the corners of the screen being left while the back gesture is in progress, as in Material.
+@Composable
+private fun Modifier.predictiveBackCorners(): Modifier {
+    val transition = LocalNavAnimatedContentScope.current.transition
+    val radius = transition.animateDp(label = "corner") { state -> if (state == EnterExitState.PostExit) 28.dp else 0.dp }
+    // Read in the draw phase, so the gesture does not recompose the screen on every frame.
+    return graphicsLayer {
+        shape = RoundedCornerShape(radius.value)
+        clip = true
+    }
 }
 
 @Composable
